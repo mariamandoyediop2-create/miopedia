@@ -1,0 +1,242 @@
+/* ============================================================
+   MIOpédia — Cyber Game 3D (QCM + Cours PDF)
+   ============================================================ */
+
+.cyber-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  position: relative;
+  perspective: 1200px;
+}
+
+.cyber-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(6, 182, 212, 0.25), transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.25), transparent 55%),
+    linear-gradient(135deg, #020617 0%, #0f172a 100%);
+  overflow: hidden;
+}
+
+.cyber-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 15s linear infinite;
+  transform: perspective(600px) rotateX(45deg);
+  transform-origin: center bottom;
+  opacity: 0.4;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+.cyber-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(2, 6, 23, 0.7) 100%);
+  pointer-events: none;
+}
+
+.cyber-title {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow:
+    0 0 10px #06b6d4,
+    0 0 30px #06b6d4,
+    0 0 60px #a855f7;
+  letter-spacing: 2px;
+  animation: neonPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% { text-shadow: 0 0 10px #06b6d4, 0 0 30px #06b6d4, 0 0 60px #a855f7; }
+  100% { text-shadow: 0 0 15px #a855f7, 0 0 40px #a855f7, 0 0 80px #06b6d4; }
+}
+
+.cyber-sub {
+  text-align: center;
+  color: #67e8f9;
+  margin-bottom: 30px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.cyber-progress {
+  width: 100%;
+  height: 10px;
+  background: rgba(6, 182, 212, 0.15);
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+.cyber-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #a855f7);
+  width: 0%;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 15px #06b6d4, 0 0 30px #a855f7;
+  border-radius: 10px;
+}
+
+.cyber-question-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.75), rgba(30, 27, 75, 0.55));
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow:
+    0 20px 60px rgba(6, 182, 212, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+  animation: questionEnter 0.5s ease-out;
+}
+
+@keyframes questionEnter {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cyber-question-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+  transform: skewX(-25deg);
+  animation: cardShine 5s infinite;
+}
+
+@keyframes cardShine {
+  0% { left: -100%; }
+  100% { left: 150%; }
+}
+
+.cyber-question-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.cyber-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.cyber-option {
+  padding: 16px 20px;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+  border: 2px solid rgba(6, 182, 212, 0.3);
+  border-radius: 14px;
+  color: #e0f2fe;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cyber-option:hover:not(:disabled) {
+  transform: translateY(-4px) translateZ(10px);
+  border-color: #06b6d4;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4), 0 0 0 1px rgba(6, 182, 212, 0.5);
+  color: #ffffff;
+}
+
+.cyber-option.correct {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.2));
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+}
+
+.cyber-option.wrong {
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.3), rgba(185, 28, 28, 0.2));
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+}
+
+.cyber-feedback {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  animation: feedbackSlide 0.4s ease-out;
+}
+
+.cyber-feedback.correct {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.1));
+  border: 1px solid #10b981;
+}
+
+.cyber-feedback.wrong {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.1));
+  border: 1px solid #ef4444;
+}
+
+@keyframes feedbackSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cyber-next-btn {
+  display: block;
+  margin: 25px auto 0;
+  padding: 14px 40px;
+  background: linear-gradient(145deg, #06b6d4, #a855f7);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.5);
+  transition: all 0.3s ease;
+}
+
+.cyber-next-btn:hover {
+  transform: translateY(-4px) rotateX(-4deg);
+  box-shadow: 0 16px 40px rgba(168, 85, 247, 0.6);
+}
+
+@media (max-width: 768px) {
+  .cyber-title { font-size: 1.6rem; }
+  .cyber-question-card { padding: 20px; }
+  .cyber-question-text { font-size: 16px; }
+  .cyber-option { padding: 14px 16px; font-size: 14px; }
+  .cyber-next-btn { width: 100%; }
+}

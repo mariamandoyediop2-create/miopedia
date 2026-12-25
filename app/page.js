@@ -1,69 +1,71 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import AuthButton from './AuthButton.js';
+import './accueil.css';
+import ServiceWorkerRegister from './ServiceWorkerRegister';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <div className="bg">
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+      </div>
+
+      <div className="univ">
+        Université Assane Seck de Ziguinchor<br />
+        <strong>Economie &amp; Gestion</strong><br />
+        Management informatisé des Organisations
+      </div>
+
+      <main className="card">
+        <h1 className="effet-machine">🎓 ~MIO, Une famille Un système~ 🎓</h1>
+        <h1>MIO<span>pédia</span></h1>
+
+        <p className="sub">L&apos;encyclopédie des révisions MIO.</p>
+
+        <div className="icons">
+          <div className="icon">📚</div>
+          <div className="icon">🎓</div>
+          <div className="icon">📝</div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="modules-grid">
+          <Link href="/niveau" className="module-carte">
+            <span className="module-icon">📖</span>
+            <span className="module-titre">Commencer</span>
+            <span className="module-desc">Cours & matières</span>
+          </Link>
+
+          <Link href="/notes" className="module-carte">
+            <span className="module-icon">📊</span>
+            <span className="module-titre">Mes notes</span>
+            <span className="module-desc">Calcul LMD</span>
+          </Link>
+
+          <Link href="/budget" className="module-carte">
+            <span className="module-icon">💰</span>
+            <span className="module-titre">Budget & Bourse</span>
+            <span className="module-desc">Gère ton argent</span>
+          </Link>
+
+          <Link href="/cv" className="module-carte">
+            <span className="module-icon">📄</span>
+            <span className="module-titre">CV & Stage</span>
+            <span className="module-desc">Ton dossier PDF</span>
+          </Link>
+
+          <Link href="/admin" className="module-carte">
+            <span className="module-icon">🛠</span>
+            <span className="module-titre">Administration</span>
+            <span className="module-desc">Ajouter du contenu</span>
+          </Link>
         </div>
+
+        <AuthButton />
+        <ServiceWorkerRegister />
       </main>
-    </div>
+    </>
   );
 }

@@ -1,0 +1,173 @@
+.btn-retour{
+    background-color: rgb(166, 194, 247);
+    color: rgb(5, 37, 81);
+    border: 2px solid rgb(3, 14, 35);
+    border-radius: 12px;
+    padding: 7px 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(16, 89, 225, 0.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+}
+.container {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+h1 { text-align: center; margin-bottom: 20px; font-size: 28px; }
+.levels { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.level-btn {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #fff;
+}
+.level-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.facile { background: #27ae60; }
+.moyen { background: #f39c12; }
+.difficile { background: #c0392b; }
+
+.quiz { display: none; }
+.quiz.active { display: block; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: #00d4ff;
+  width: 0%;
+  transition: width 0.3s;
+}
+.question {
+  font-size: 18px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+  min-height: 60px;
+}
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+  padding: 15px 20px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 15px;
+  text-align: left;
+  color: #fff;
+}
+.option:hover:not(.disabled) { background: rgba(255,255,255,0.25); border-color: #00d4ff; }
+.option.correct { background: #27ae60; border-color: #27ae60; }
+.option.wrong { background: #c0392b; border-color: #c0392b; }
+.option.disabled { cursor: not-allowed; }
+
+.feedback {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  display: none;
+  font-size: 15px;
+}
+.feedback.show { display: block; }
+.feedback.correct { background: rgba(39,174,96,0.3); border: 1px solid #27ae60; }
+.feedback.wrong { background: rgba(192,57,43,0.3); border: 1px solid #c0392b; }
+
+.next-btn {
+  margin-top: 20px;
+  padding: 14px 30px;
+  background: #00d4ff;
+  color: #1e3c72;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: none;
+  width: 100%;
+  transition: background 0.2s;
+}
+.next-btn:hover { background: #00b8e6; }
+.next-btn.show { display: block; }
+
+.result { text-align: center; display: none; }
+.result.active { display: block; }
+.score { font-size: 60px; margin: 20px 0; font-weight: bold; }
+.result-msg { font-size: 20px; margin-bottom: 30px; }
+.restart-btn {
+  padding: 14px 30px;
+  background: #00d4ff;
+  color: #1e3c72;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 12px;
+  }
+  .container {
+    padding: 0;
+  }
+  .header {
+    margin-bottom: 30px;
+  }
+  .univ {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: 1.8rem !important;
+  }
+  .sub {
+    font-size: 14px;
+  }
+  .grid-niveau,
+  .grid-matières {
+    grid-template-columns: 1fr !important;
+    gap: 15px;
+  }
+  .carte-niveau,
+  .carte-matiere {
+    padding: 22px 18px;
+  }
+  .btn-retour {
+    width: 90%;
+    text-align: center;
+    padding: 12px 20px !important;
+  }
+}

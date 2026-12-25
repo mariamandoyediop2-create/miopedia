@@ -1,0 +1,259 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.5);
+  --accent: #a5b4fc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1e1b4b, #0f172a 70%);
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+  padding: 40px 20px;
+}
+
+/* ====== BULLES LIQUIDES ====== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(165,180,252,0.45), rgba(79,70,229,0.15) 60%, transparent 80%);
+  filter: blur(2px);
+  animation: float 16s infinite ease-in-out, morph 8s infinite ease-in-out alternate;
+  box-shadow: inset 0 0 40px rgba(255,255,255,0.15);
+}
+
+.bubble:nth-child(1) { width: 340px; height: 340px; top: -60px; left: -60px; animation-duration: 18s; }
+.bubble:nth-child(2) { width: 240px; height: 240px; bottom: 8%; right: 4%; animation-duration: 22s; animation-delay: -6s; }
+.bubble:nth-child(3) { width: 180px; height: 180px; top: 42%; left: 18%; animation-duration: 14s; animation-delay: -3s; }
+.bubble:nth-child(4) { width: 420px; height: 420px; bottom: -160px; left: 32%; animation-duration: 26s; animation-delay: -10s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-55px) scale(1.08); }
+}
+
+@keyframes morph {
+  0% { border-radius: 50% 50% 50% 50%; }
+  50% { border-radius: 60% 40% 55% 45%; }
+  100% { border-radius: 45% 55% 40% 60%; }
+}
+
+/* ====== CONTAINER ====== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: up 0.9s ease-out forwards;
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== HEADER ====== */
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.univ {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.univ strong { color: #fff; }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+h1 span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.sub {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* ====== GRILLE ====== */
+.grid-niveau {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+/* ====== CARTES LIQUID GLASS ====== */
+.carte-niveau {
+  position: relative;
+  padding: 34px 22px;
+  border-radius: 26px;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -1px 0 rgba(255,255,255,0.1);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.5s ease,
+              background 0.4s ease;
+}
+
+/* Reflet animé (effet verre liquide) */
+.carte-niveau::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 45%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 70%
+  );
+  transform: rotate(0deg);
+  animation: glassShine 6s infinite linear;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes glassShine {
+  0% { transform: translateX(-120%) rotate(0deg); }
+  100% { transform: translateX(120%) rotate(0deg); }
+}
+
+/* Halo lumineux en bas */
+.carte-niveau::after {
+  content: "";
+  position: absolute;
+  bottom: -40%;
+  left: 50%;
+  width: 140%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(165,180,252,0.35), transparent 70%);
+  opacity: 0.6;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.carte-niveau:hover::after { opacity: 1; }
+
+.carte-niveau .icon {
+  font-size: 42px;
+  transition: transform 0.5s ease;
+  text-shadow: 0 4px 12px rgba(165,180,252,0.5);
+}
+
+.carte-niveau h2 {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+/* Hover : soulèvement + glass amplifié */
+.carte-niveau:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(165, 180, 252, 0.8);
+  box-shadow:
+    0 22px 50px rgba(79, 70, 229, 0.45),
+    0 0 0 1px rgba(165,180,252,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.carte-niveau:hover .icon {
+  transform: scale(1.25) rotate(6deg);
+}
+
+.carte-niveau:hover h2 {
+  color: #c7d2fe;
+}
+
+/* Effet de pression (mobile) */
+.carte-niveau:active {
+  transform: scale(0.97);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* ====== BOUTON RETOUR ====== */
+.btn-retour {
+  display: inline-block;
+  background: rgba(166, 194, 247, 0.15);
+  color: rgb(220, 232, 255);
+  border: 1px solid rgba(166, 194, 247, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 10px 45px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(16, 89, 225, 0.25);
+}
+
+.btn-retour:hover {
+  background: rgba(166, 194, 247, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 89, 225, 0.45);
+}
+
+/* ====== RESPONSIVE MOBILE ====== */
+@media (max-width: 768px) {
+  body { padding: 25px 14px; }
+  h1 { font-size: 2rem !important; }
+  .sub { font-size: 14px; }
+  .grid-niveau { grid-template-columns: 1fr !important; gap: 18px; }
+  .carte-niveau { padding: 26px 18px; }
+  .carte-niveau .icon { font-size: 34px; }
+  .carte-niveau h2 { font-size: 16px; }
+  .btn-retour { width: 90%; text-align: center; }
+}
+
+html, body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh;
+}

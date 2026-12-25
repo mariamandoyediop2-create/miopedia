@@ -72,22 +72,22 @@ body {
 
 /* ====== CARTE PRINCIPALE ====== */
 .card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
-  padding: 30px 30px 35px;
-  width: 90%;
-  max-width: 800px;
-  text-align: center;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  z-index: 10;
-  animation: up 0.8s ease-out forwards;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-radius: 24px !important;
+  padding: 30px 25px 50px 25px !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  text-align: center !important;
+  color: #1f2937 !important;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
 }
-
 @keyframes up {
   from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: translateY(0); }
@@ -252,10 +252,11 @@ h1 span {
 
 /* ====== BOUTONS AUTH ====== */
 .auth-buttons {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 20px;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+  padding-bottom: 10px !important;
 }
 
 /* ====== RESPONSIVE MOBILE ====== */

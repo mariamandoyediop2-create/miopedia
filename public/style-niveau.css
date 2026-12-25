@@ -186,3 +186,20 @@ body {
     padding: 12px 20px !important;
   }
 }
+
+@media (max-width: 768px) {
+  .carte-niveau {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(165, 180, 252, 0.4) !important;
+    color: #ffffff !important;
+  }
+
+  .carte-niveau h2 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .carte-niveau .icon {
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+  }
+}

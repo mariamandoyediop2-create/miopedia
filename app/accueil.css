@@ -382,3 +382,26 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Corriger le débordement de la carte sur mobile */
+@media (max-width: 768px) {
+  html, body {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 40px !important;
+  }
+
+  .card {
+    width: 95% !important;
+    padding: 25px 18px 35px !important;
+    margin-bottom: 30px !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .modules-grid {
+    gap: 14px !important;
+  }
+}

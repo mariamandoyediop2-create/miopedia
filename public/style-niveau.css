@@ -203,3 +203,34 @@ body {
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
   }
 }
+
+/* === Forcer le fond bleu nuit sur mobile (Liquid Glass) === */
+html, body {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b) !important;
+  min-height: 100vh !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b) !important;
+    color: #ffffff !important;
+    padding: 20px 12px !important;
+  }
+
+  .carte-niveau {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  }
+
+  .carte-niveau h2 {
+    color: #ffffff !important;
+  }
+
+  h1, .sub {
+    color: #ffffff !important;
+  }
+}

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { supabase } from '../../../lib/supabase';
-import '../../../cyber.css';
+import '../../cyber.css';
 
 export default function CoursLivre() {
   const params = useParams();

@@ -63,6 +63,18 @@ export default function Home() {
           </Link>
         </div>
 
+          <Link href="/classement" className="module-carte">
+            <span className="module-icon">🏆</span>
+            <span className="module-titre">Classement</span>
+            <span className="module-desc">Top des scores</span>
+          </Link>
+
+          <Link href="/forum" className="module-carte">
+            <span className="module-icon">💬</span>
+            <span className="module-titre">Forum</span>
+            <span className="module-desc">Entraide entre étudiants</span>
+          </Link>
+
           <Link href="/installer" className="module-carte">
             <span className="module-icon">📲</span>
             <span className="module-titre">Installer l&apos;appli</span>

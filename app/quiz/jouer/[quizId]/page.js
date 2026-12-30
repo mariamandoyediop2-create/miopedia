@@ -67,14 +67,24 @@ export default function JouerQuiz() {
     if (lettre === question.bonne_reponse) setScore(score + 1);
   }
 
-  function suivante() {
-    if (index + 1 >= questions.length) {
-      setTermine(true);
-    } else {
-      setIndex(index + 1);
-      setReponse(null);
+ async function suivante() {
+  if (index + 1 >= questions.length) {
+    // Fin du quiz → sauvegarder dans Supabase si connecté
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      await supabase.from('resultats_quiz').insert({
+        utilisateur_id: user.id,
+        quiz_id: Number(quizId),
+        score: score + (reponse === question.bonne_reponse ? 1 : 0),
+        total: questions.length,
+      });
     }
+    setTermine(true);
+  } else {
+    setIndex(index + 1);
+    setReponse(null);
   }
+}
 
   if (termine) {
     const pct = (score / questions.length) * 100;
@@ -170,6 +180,20 @@ export default function JouerQuiz() {
             {index + 1 >= questions.length ? '🏁 Voir le résultat' : 'Question suivante →'}
           </button>
         )}
+         <Link
+          href={`/matiere/${matiereId}`}
+          style={{
+            padding: '12px 28px',
+            background: '#4F46E5',
+            color: '#ffffff',
+            borderRadius: 12,
+            textDecoration: 'none',
+            fontWeight: 'bold',
+            fontSize: 14,
+          }}
+        >
+          ← Retour à la matière
+        </Link>
       </div>
     </>
   );

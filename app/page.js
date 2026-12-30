@@ -63,6 +63,12 @@ export default function Home() {
           </Link>
         </div>
 
+          <Link href="/installer" className="module-carte">
+            <span className="module-icon">📲</span>
+            <span className="module-titre">Installer l&apos;appli</span>
+            <span className="module-desc">Sur téléphone / PC</span>
+          </Link>
+
         <AuthButton />
         <ServiceWorkerRegister />
       </main>

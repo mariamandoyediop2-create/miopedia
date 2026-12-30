@@ -86,11 +86,6 @@ export default function Matiere() {
             <div className="icon">🤖</div>
             <h2>IA & Lecture</h2>
           </Link>
-
-          <Link href={`/notes/${matiere.id}`} className="carte-niveau">
-            <div className="icon">📊</div>
-            <h2>Mes notes</h2>
-          </Link>
         </div>
 
         <Link

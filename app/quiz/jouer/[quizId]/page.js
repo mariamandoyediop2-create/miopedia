@@ -67,24 +67,24 @@ export default function JouerQuiz() {
     if (lettre === question.bonne_reponse) setScore(score + 1);
   }
 
- async function suivante() {
-  if (index + 1 >= questions.length) {
-    // Fin du quiz → sauvegarder dans Supabase si connecté
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      await supabase.from('resultats_quiz').insert({
-        utilisateur_id: user.id,
-        quiz_id: Number(quizId),
-        score: score + (reponse === question.bonne_reponse ? 1 : 0),
-        total: questions.length,
-      });
+  async function suivante() {
+    if (index + 1 >= questions.length) {
+      const scoreFinal = score + (reponse === question.bonne_reponse ? 1 : 0);
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        await supabase.from('resultats_quiz').insert({
+          utilisateur_id: user.id,
+          quiz_id: Number(quizId),
+          score: scoreFinal,
+          total: questions.length,
+        });
+      }
+      setTermine(true);
+    } else {
+      setIndex(index + 1);
+      setReponse(null);
     }
-    setTermine(true);
-  } else {
-    setIndex(index + 1);
-    setReponse(null);
   }
-}
 
   if (termine) {
     const pct = (score / questions.length) * 100;
@@ -106,6 +106,9 @@ export default function JouerQuiz() {
               <button onClick={() => { setIndex(0); setReponse(null); setScore(0); setTermine(false); }}>
                 🔁 Rejouer
               </button>
+              <Link href={`/quiz/${quiz.matiere_id}`}>
+                📚 Autres quiz
+              </Link>
               <Link href={`/matiere/${quiz.matiere_id}`}>
                 ← Retour à la matière
               </Link>
@@ -128,6 +131,27 @@ export default function JouerQuiz() {
       <div className="cyber-bg"></div>
 
       <div className="cyber-container">
+        <div style={{ textAlign: 'left', marginBottom: 15 }}>
+          <Link
+            href={`/quiz/${quiz.matiere_id}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '8px 16px',
+              background: 'rgba(44,62,107,0.8)',
+              color: '#a8c8f0',
+              borderRadius: 10,
+              textDecoration: 'none',
+              fontSize: 13,
+              fontWeight: 'bold',
+              border: '1px solid rgba(168,200,240,0.4)',
+            }}
+          >
+            ← Retour
+          </Link>
+        </div>
+
         <h1 className="cyber-title">{quiz.titre}</h1>
         <p className="cyber-sub">Question {index + 1} / {questions.length}</p>
 
@@ -180,20 +204,6 @@ export default function JouerQuiz() {
             {index + 1 >= questions.length ? '🏁 Voir le résultat' : 'Question suivante →'}
           </button>
         )}
-         <Link
-          href={`/matiere/${matiereId}`}
-          style={{
-            padding: '12px 28px',
-            background: '#4F46E5',
-            color: '#ffffff',
-            borderRadius: 12,
-            textDecoration: 'none',
-            fontWeight: 'bold',
-            fontSize: 14,
-          }}
-        >
-          ← Retour à la matière
-        </Link>
       </div>
     </>
   );

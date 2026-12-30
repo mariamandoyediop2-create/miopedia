@@ -84,7 +84,7 @@ export default function Matiere() {
 
           <Link href={`/ia/${matiere.id}`} className="carte-niveau">
             <div className="icon">🤖</div>
-            <h2>IA & Lecture</h2>
+            <h2>Questions</h2>
           </Link>
         </div>
 
